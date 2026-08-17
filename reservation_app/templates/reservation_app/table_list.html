@@ -1,0 +1,211 @@
+{% extends 'reservation_app/base.html' %}
+
+{% block title %}
+    Tables
+{% endblock %}
+
+{% block extra_css %}
+
+<style>
+
+    h1 {
+        margin-bottom: 20px;
+    }
+
+    .add-button {
+        display: inline-block;
+        padding: 10px 16px;
+        margin-bottom: 20px;
+        background-color: #198754;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: white;
+    }
+
+    th,
+    td {
+        border: 1px solid #ddd;
+        padding: 12px;
+        text-align: left;
+    }
+
+    th {
+        background-color: #333;
+        color: white;
+    }
+
+    tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+
+    .active {
+        color: #198754;
+        font-weight: bold;
+    }
+
+    .inactive {
+        color: #dc3545;
+        font-weight: bold;
+    }
+
+    .empty {
+        padding: 20px;
+        background-color: white;
+        text-align: center;
+        color: #777;
+    }
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<h1>
+    Tables
+</h1>
+
+
+<a
+    href="{% url 'table_create' %}"
+    class="add-button"
+>
+    + Add Table
+</a>
+
+
+{% if tables %}
+
+<table>
+
+    <thead>
+
+        <tr>
+
+            <th>
+                ID
+            </th>
+
+            <th>
+                Table Number
+            </th>
+
+            <th>
+                Category
+            </th>
+
+            <th>
+                Seat Capacity
+            </th>
+
+            <th>
+                Location
+            </th>
+
+            <th>
+                Status
+            </th>
+
+            <th>
+                Actions
+            </th>
+
+        </tr>
+
+    </thead>
+
+
+    <tbody>
+
+        {% for table in tables %}
+
+        <tr>
+
+            <td>
+                {{ table.id }}
+            </td>
+
+            <td>
+                {{ table.table_number }}
+            </td>
+
+            <td>
+                {{ table.table_category.name }}
+            </td>
+
+            <td>
+                {{ table.seat_capacity }}
+            </td>
+
+            <td>
+                {{ table.location }}
+            </td>
+
+            <td>
+
+                {% if table.is_active %}
+
+                    <span class="active">
+                        Active
+                    </span>
+
+                {% else %}
+
+                    <span class="inactive">
+                        Inactive
+                    </span>
+
+                {% endif %}
+
+            </td>
+
+            <td>
+
+                <a
+                    href="{% url 'table_detail' table.pk %}"
+                >
+                    View
+                </a>
+
+                |
+
+                <a
+                    href="{% url 'table_update' table.pk %}"
+                >
+                    Edit
+                </a>
+
+                |
+
+                <a
+                    href="{% url 'table_delete' table.pk %}"
+                >
+                    Delete
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% else %}
+
+<div class="empty">
+    No tables found.
+</div>
+
+{% endif %}
+
+{% endblock %}

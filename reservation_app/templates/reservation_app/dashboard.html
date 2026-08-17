@@ -1,0 +1,352 @@
+{% extends 'reservation_app/base.html' %}
+
+{% block title %}
+    Dashboard
+{% endblock %}
+
+{% block extra_css %}
+
+<style>
+
+    .dashboard-header {
+        margin-bottom: 30px;
+    }
+
+    .dashboard-header h1 {
+        margin-bottom: 8px;
+    }
+
+    .dashboard-header p {
+        margin: 0;
+        color: #777;
+    }
+
+
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+    }
+
+
+    .card {
+        background-color: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+
+    .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+    }
+
+
+    .card-title {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 600;
+        color: #666;
+    }
+
+
+    .number {
+        font-size: 32px;
+        font-weight: bold;
+        margin-top: 12px;
+    }
+
+
+    .card-description {
+        margin-top: 8px;
+        font-size: 13px;
+        color: #888;
+    }
+
+
+    .links {
+        margin-top: 30px;
+        background-color: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+
+    .links h2 {
+        margin-top: 0;
+        margin-bottom: 15px;
+    }
+
+
+    .links-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+
+    .links a {
+        display: inline-block;
+        padding: 11px 16px;
+        background-color: #333;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        transition: background-color 0.2s ease;
+    }
+
+
+    .links a:hover {
+        background-color: #555;
+    }
+
+
+    @media (max-width: 1000px) {
+
+        .cards {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+    }
+
+
+    @media (max-width: 600px) {
+
+        .cards {
+            grid-template-columns: 1fr;
+        }
+
+        .links-container {
+            flex-direction: column;
+        }
+
+        .links a {
+            text-align: center;
+        }
+
+    }
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+
+<div class="dashboard-header">
+
+    <h1>
+        Reservation System Dashboard
+    </h1>
+
+    <p>
+        Overview of your table reservation system.
+    </p>
+
+</div>
+
+
+<div class="cards">
+
+
+    <!-- Customers -->
+
+    <div class="card">
+
+        <p class="card-title">
+            Customers
+        </p>
+
+        <div class="number">
+            {{ total_customers }}
+        </div>
+
+        <div class="card-description">
+            Registered customers
+        </div>
+
+    </div>
+
+
+    <!-- Total Tables -->
+
+    <div class="card">
+
+        <p class="card-title">
+            Total Tables
+        </p>
+
+        <div class="number">
+            {{ total_tables }}
+        </div>
+
+        <div class="card-description">
+            Tables in the system
+        </div>
+
+    </div>
+
+
+    <!-- Active Tables -->
+
+    <div class="card">
+
+        <p class="card-title">
+            Active Tables
+        </p>
+
+        <div class="number">
+            {{ active_tables }}
+        </div>
+
+        <div class="card-description">
+            Currently active
+        </div>
+
+    </div>
+
+
+    <!-- Reservations -->
+
+    <div class="card">
+
+        <p class="card-title">
+            Reservations
+        </p>
+
+        <div class="number">
+            {{ total_reservations }}
+        </div>
+
+        <div class="card-description">
+            Total reservations
+        </div>
+
+    </div>
+
+
+    <!-- Total Payments -->
+
+    <div class="card">
+
+        <p class="card-title">
+            Total Payments
+        </p>
+
+        <div class="number">
+            {{ total_payments }}
+        </div>
+
+        <div class="card-description">
+            Payment records
+        </div>
+
+    </div>
+
+
+    <!-- Pending Payments -->
+
+    <div class="card">
+
+        <p class="card-title">
+            Pending Payments
+        </p>
+
+        <div class="number">
+            {{ pending_payments }}
+        </div>
+
+        <div class="card-description">
+            Awaiting payment
+        </div>
+
+    </div>
+
+
+    <!-- Paid Payments -->
+
+    <div class="card">
+
+        <p class="card-title">
+            Paid Payments
+        </p>
+
+        <div class="number">
+            {{ paid_payments }}
+        </div>
+
+        <div class="card-description">
+            Successfully paid
+        </div>
+
+    </div>
+
+
+    <!-- Total Collected -->
+
+    <div class="card">
+
+        <p class="card-title">
+            Total Collected
+        </p>
+
+        <div class="number">
+            ₱{{ total_paid_amount }}
+        </div>
+
+        <div class="card-description">
+            Total paid amount
+        </div>
+
+    </div>
+
+
+</div>
+
+
+<div class="links">
+
+    <h2>
+        Quick Navigation
+    </h2>
+
+
+    <div class="links-container">
+
+        <a href="{% url 'customer_list' %}">
+            Customers
+        </a>
+
+        <a href="{% url 'table_category_list' %}">
+            Table Categories
+        </a>
+
+        <a href="{% url 'table_list' %}">
+            Tables
+        </a>
+
+        <a href="{% url 'reservation_list' %}">
+            Reservations
+        </a>
+
+        <a href="{% url 'payment_list' %}">
+            Payments
+        </a>
+
+        <a href="{% url 'audit_log_list' %}">
+            Audit Logs
+        </a>
+
+    </div>
+
+</div>
+
+
+{% endblock %}
+
+
+{% block footer %}{% endblock %}

@@ -1,0 +1,163 @@
+{% extends 'reservation_app/base.html' %}
+
+{% block title %}
+    Table Details
+{% endblock %}
+
+{% block extra_css %}
+
+<style>
+
+    .card {
+        background-color: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .info {
+        margin-bottom: 15px;
+    }
+
+    .active {
+        color: #198754;
+        font-weight: bold;
+    }
+
+    .inactive {
+        color: #dc3545;
+        font-weight: bold;
+    }
+
+    .actions {
+        margin-top: 25px;
+    }
+
+    .actions a {
+        display: inline-block;
+        padding: 10px 15px;
+        margin-right: 8px;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+    }
+
+    .edit {
+        background-color: #0d6efd;
+    }
+
+    .delete {
+        background-color: #dc3545;
+    }
+
+    .back {
+        background-color: #6c757d;
+    }
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<h1>
+    Table Details
+</h1>
+
+
+<div class="card">
+
+    <div class="info">
+        <strong>ID:</strong>
+        {{ table.id }}
+    </div>
+
+
+    <div class="info">
+        <strong>Table Number:</strong>
+        {{ table.table_number }}
+    </div>
+
+
+    <div class="info">
+        <strong>Category:</strong>
+        {{ table.table_category.name }}
+    </div>
+
+
+    <div class="info">
+        <strong>Seat Capacity:</strong>
+        {{ table.seat_capacity }}
+    </div>
+
+
+    <div class="info">
+        <strong>Location:</strong>
+        {{ table.location }}
+    </div>
+
+
+    <div class="info">
+
+        <strong>Status:</strong>
+
+        {% if table.is_active %}
+
+            <span class="active">
+                Active
+            </span>
+
+        {% else %}
+
+            <span class="inactive">
+                Inactive
+            </span>
+
+        {% endif %}
+
+    </div>
+
+
+    <div class="info">
+        <strong>Created:</strong>
+        {{ table.created_at }}
+    </div>
+
+
+    <div class="info">
+        <strong>Last Updated:</strong>
+        {{ table.updated_at }}
+    </div>
+
+
+    <div class="actions">
+
+        <a
+            href="{% url 'table_update' table.pk %}"
+            class="edit"
+        >
+            Edit
+        </a>
+
+
+        <a
+            href="{% url 'table_delete' table.pk %}"
+            class="delete"
+        >
+            Delete
+        </a>
+
+
+        <a
+            href="{% url 'table_list' %}"
+            class="back"
+        >
+            Back to Tables
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

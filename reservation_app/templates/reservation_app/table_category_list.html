@@ -1,0 +1,171 @@
+{% extends 'reservation_app/base.html' %}
+
+{% block title %}
+    Table Categories
+{% endblock %}
+
+{% block extra_css %}
+
+<style>
+
+    h1 {
+        margin-bottom: 20px;
+    }
+
+    .add-button {
+        display: inline-block;
+        padding: 10px 16px;
+        margin-bottom: 20px;
+        background-color: #198754;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: white;
+    }
+
+    th,
+    td {
+        border: 1px solid #ddd;
+        padding: 12px;
+        text-align: left;
+    }
+
+    th {
+        background-color: #333;
+        color: white;
+    }
+
+    tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+
+    .empty {
+        padding: 20px;
+        background-color: white;
+        text-align: center;
+        color: #777;
+    }
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<h1>
+    Table Categories
+</h1>
+
+
+<a
+    href="{% url 'table_category_create' %}"
+    class="add-button"
+>
+    + Add Table Category
+</a>
+
+
+{% if categories %}
+
+<table>
+
+    <thead>
+
+        <tr>
+
+            <th>
+                ID
+            </th>
+
+            <th>
+                Name
+            </th>
+
+            <th>
+                Description
+            </th>
+
+            <th>
+                Created
+            </th>
+
+            <th>
+                Actions
+            </th>
+
+        </tr>
+
+    </thead>
+
+
+    <tbody>
+
+        {% for category in categories %}
+
+        <tr>
+
+            <td>
+                {{ category.id }}
+            </td>
+
+            <td>
+                {{ category.name }}
+            </td>
+
+            <td>
+                {{ category.description }}
+            </td>
+
+            <td>
+                {{ category.created_at }}
+            </td>
+
+            <td>
+
+                <a
+                    href="{% url 'table_category_detail' category.pk %}"
+                >
+                    View
+                </a>
+
+                |
+
+                <a
+                    href="{% url 'table_category_update' category.pk %}"
+                >
+                    Edit
+                </a>
+
+                |
+
+                <a
+                    href="{% url 'table_category_delete' category.pk %}"
+                >
+                    Delete
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% else %}
+
+<div class="empty">
+    No table categories found.
+</div>
+
+{% endif %}
+
+{% endblock %}

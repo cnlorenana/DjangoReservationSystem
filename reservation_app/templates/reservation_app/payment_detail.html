@@ -1,0 +1,227 @@
+{% extends 'reservation_app/base.html' %}
+
+{% block title %}
+    Payment Details
+{% endblock %}
+
+{% block extra_css %}
+
+<style>
+
+    .card {
+        background-color: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .info {
+        margin-bottom: 15px;
+    }
+
+    .actions {
+        margin-top: 25px;
+    }
+
+    .actions a {
+        display: inline-block;
+        padding: 10px 15px;
+        margin-right: 8px;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+    }
+
+    .edit {
+        background-color: #0d6efd;
+    }
+
+    .delete {
+        background-color: #dc3545;
+    }
+
+    .back {
+        background-color: #6c757d;
+    }
+
+    .paid {
+        color: #198754;
+        font-weight: bold;
+    }
+
+    .pending {
+        color: #ffc107;
+        font-weight: bold;
+    }
+
+    .failed {
+        color: #dc3545;
+        font-weight: bold;
+    }
+
+    .refunded {
+        color: #6c757d;
+        font-weight: bold;
+    }
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<h1>
+    Payment Details
+</h1>
+
+
+<div class="card">
+
+    <div class="info">
+        <strong>Payment ID:</strong>
+        #{{ payment.id }}
+    </div>
+
+
+    <div class="info">
+        <strong>Reservation:</strong>
+        #{{ payment.reservation.id }}
+    </div>
+
+
+    <div class="info">
+        <strong>Customer:</strong>
+        {{ payment.reservation.customer }}
+    </div>
+
+
+    <div class="info">
+        <strong>Table:</strong>
+        Table {{ payment.reservation.table.table_number }}
+    </div>
+
+
+    <div class="info">
+        <strong>Amount:</strong>
+        ₱{{ payment.amount }}
+    </div>
+
+
+    <div class="info">
+        <strong>Payment Method:</strong>
+        {{ payment.payment_method }}
+    </div>
+
+
+    <div class="info">
+
+        <strong>Status:</strong>
+
+        {% if payment.status == 'PAID' %}
+
+            <span class="paid">
+                Paid
+            </span>
+
+        {% elif payment.status == 'PENDING' %}
+
+            <span class="pending">
+                Pending
+            </span>
+
+        {% elif payment.status == 'FAILED' %}
+
+            <span class="failed">
+                Failed
+            </span>
+
+        {% elif payment.status == 'REFUNDED' %}
+
+            <span class="refunded">
+                Refunded
+            </span>
+
+        {% else %}
+
+            {{ payment.status }}
+
+        {% endif %}
+
+    </div>
+
+
+    <div class="info">
+
+        <strong>
+            Transaction Reference:
+        </strong>
+
+        {{ payment.transaction_ref|default:"—" }}
+
+    </div>
+
+
+    <div class="info">
+
+        <strong>
+            Paid At:
+        </strong>
+
+        {{ payment.paid_at|default:"—" }}
+
+    </div>
+
+
+    <div class="info">
+
+        <strong>
+            Created:
+        </strong>
+
+        {{ payment.created_at }}
+
+    </div>
+
+
+    <div class="info">
+
+        <strong>
+            Last Updated:
+        </strong>
+
+        {{ payment.updated_at }}
+
+    </div>
+
+
+    <div class="actions">
+
+        <a
+            href="{% url 'payment_update' payment.pk %}"
+            class="edit"
+        >
+            Edit
+        </a>
+
+
+        <a
+            href="{% url 'payment_delete' payment.pk %}"
+            class="delete"
+        >
+            Delete
+        </a>
+
+
+        <a
+            href="{% url 'payment_list' %}"
+            class="back"
+        >
+            Back to Payments
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

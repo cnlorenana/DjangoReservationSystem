@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% if status %}
+            Edit Reservation Status
+        {% else %}
+            Add Reservation Status
+        {% endif %}
+    </title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 40px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button,
+        .cancel {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        button {
+            background-color: #198754;
+            color: white;
+        }
+
+        .cancel {
+            background-color: #6c757d;
+            color: white;
+            margin-left: 8px;
+        }
+
+        .error {
+            color: #dc3545;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>
+        {% if status %}
+            Edit Reservation Status
+        {% else %}
+            Add Reservation Status
+        {% endif %}
+    </h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {% for field in form %}
+
+            <div class="form-group">
+
+                {{ field.label_tag }}
+
+                {{ field }}
+
+                {% if field.errors %}
+                    <div class="error">
+                        {{ field.errors }}
+                    </div>
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+        {% if form.non_field_errors %}
+
+            <div class="error">
+                {{ form.non_field_errors }}
+            </div>
+
+        {% endif %}
+
+        <button type="submit">
+
+            {% if status %}
+                Update Status
+            {% else %}
+                Save Status
+            {% endif %}
+
+        </button>
+
+        <a
+            href="{% url 'reservation_status_list' %}"
+            class="cancel"
+        >
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+</body>
+
+</html>

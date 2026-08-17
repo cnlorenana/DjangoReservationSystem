@@ -1,0 +1,182 @@
+{% extends 'reservation_app/base.html' %}
+
+{% block title %}
+    Reservation Details
+{% endblock %}
+
+{% block extra_css %}
+
+<style>
+
+    .card {
+        background-color: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .info {
+        margin-bottom: 15px;
+    }
+
+    .notes {
+        background-color: #f8f9fa;
+        padding: 15px;
+        border-radius: 5px;
+        margin-top: 8px;
+    }
+
+    .actions {
+        margin-top: 25px;
+    }
+
+    .actions a {
+        display: inline-block;
+        padding: 10px 15px;
+        margin-right: 8px;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+    }
+
+    .edit {
+        background-color: #0d6efd;
+    }
+
+    .delete {
+        background-color: #dc3545;
+    }
+
+    .back {
+        background-color: #6c757d;
+    }
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<h1>
+    Reservation Details
+</h1>
+
+
+<div class="card">
+
+    <div class="info">
+        <strong>ID:</strong>
+        {{ reservation.id }}
+    </div>
+
+
+    <div class="info">
+        <strong>Customer:</strong>
+        {{ reservation.customer }}
+    </div>
+
+
+    <div class="info">
+        <strong>Table:</strong>
+        Table {{ reservation.table.table_number }}
+    </div>
+
+
+    <div class="info">
+        <strong>Table Category:</strong>
+        {{ reservation.table.table_category.name }}
+    </div>
+
+
+    <div class="info">
+        <strong>Reservation Date:</strong>
+        {{ reservation.reservation_date }}
+    </div>
+
+
+    <div class="info">
+        <strong>Start Time:</strong>
+        {{ reservation.start_time }}
+    </div>
+
+
+    <div class="info">
+        <strong>End Time:</strong>
+        {{ reservation.end_time }}
+    </div>
+
+
+    <div class="info">
+        <strong>Number of Guests:</strong>
+        {{ reservation.guests }}
+    </div>
+
+
+    <div class="info">
+        <strong>Status:</strong>
+        {{ reservation.status.name }}
+    </div>
+
+
+    <div class="info">
+
+        <strong>
+            Notes:
+        </strong>
+
+        <div class="notes">
+
+            {% if reservation.notes %}
+                {{ reservation.notes }}
+            {% else %}
+                No notes.
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <div class="info">
+        <strong>Created:</strong>
+        {{ reservation.created_at }}
+    </div>
+
+
+    <div class="info">
+        <strong>Last Updated:</strong>
+        {{ reservation.updated_at }}
+    </div>
+
+
+    <div class="actions">
+
+        <a
+            href="{% url 'reservation_update' reservation.pk %}"
+            class="edit"
+        >
+            Edit
+        </a>
+
+
+        <a
+            href="{% url 'reservation_delete' reservation.pk %}"
+            class="delete"
+        >
+            Delete
+        </a>
+
+
+        <a
+            href="{% url 'reservation_list' %}"
+            class="back"
+        >
+            Back to Reservations
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

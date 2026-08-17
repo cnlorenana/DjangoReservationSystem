@@ -1,0 +1,160 @@
+{% extends 'reservation_app/base.html' %}
+
+{% block title %}
+    Table Category Details
+{% endblock %}
+
+{% block extra_css %}
+
+<style>
+
+    .card {
+        background-color: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .info {
+        margin-bottom: 15px;
+    }
+
+    .description {
+        background-color: #f8f9fa;
+        padding: 15px;
+        border-radius: 5px;
+        margin-top: 8px;
+    }
+
+    .actions {
+        margin-top: 25px;
+    }
+
+    .actions a {
+        display: inline-block;
+        padding: 10px 15px;
+        margin-right: 8px;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+    }
+
+    .edit {
+        background-color: #0d6efd;
+    }
+
+    .delete {
+        background-color: #dc3545;
+    }
+
+    .back {
+        background-color: #6c757d;
+    }
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<h1>
+    Table Category Details
+</h1>
+
+
+<div class="card">
+
+    <div class="info">
+
+        <strong>
+            ID:
+        </strong>
+
+        {{ category.id }}
+
+    </div>
+
+
+    <div class="info">
+
+        <strong>
+            Name:
+        </strong>
+
+        {{ category.name }}
+
+    </div>
+
+
+    <div class="info">
+
+        <strong>
+            Description:
+        </strong>
+
+        <div class="description">
+
+            {% if category.description %}
+                {{ category.description }}
+            {% else %}
+                No description available.
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <div class="info">
+
+        <strong>
+            Created:
+        </strong>
+
+        {{ category.created_at }}
+
+    </div>
+
+
+    <div class="info">
+
+        <strong>
+            Last Updated:
+        </strong>
+
+        {{ category.updated_at }}
+
+    </div>
+
+
+    <div class="actions">
+
+        <a
+            href="{% url 'table_category_update' category.pk %}"
+            class="edit"
+        >
+            Edit
+        </a>
+
+
+        <a
+            href="{% url 'table_category_delete' category.pk %}"
+            class="delete"
+        >
+            Delete
+        </a>
+
+
+        <a
+            href="{% url 'table_category_list' %}"
+            class="back"
+        >
+            Back to Categories
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

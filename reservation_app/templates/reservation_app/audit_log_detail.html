@@ -1,0 +1,156 @@
+{% extends 'reservation_app/base.html' %}
+
+{% block title %}
+    Audit Log Details
+{% endblock %}
+
+{% block extra_css %}
+
+<style>
+
+    .card {
+        background-color: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        max-width: 750px;
+    }
+
+    .info {
+        margin-bottom: 18px;
+    }
+
+    .details {
+        background-color: #f8f9fa;
+        padding: 15px;
+        border-radius: 5px;
+        margin-top: 8px;
+        white-space: pre-wrap;
+    }
+
+    .actions {
+        margin-top: 25px;
+    }
+
+    .back {
+        display: inline-block;
+        padding: 10px 15px;
+        background-color: #6c757d;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+    }
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<h1>
+    Audit Log Details
+</h1>
+
+
+<div class="card">
+
+    <div class="info">
+
+        <strong>
+            Log ID:
+        </strong>
+
+        #{{ audit_log.id }}
+
+    </div>
+
+
+    <div class="info">
+
+        <strong>
+            Reservation:
+        </strong>
+
+        #{{ audit_log.reservation.id }}
+
+    </div>
+
+
+    <div class="info">
+
+        <strong>
+            Customer:
+        </strong>
+
+        {{ audit_log.reservation.customer }}
+
+    </div>
+
+
+    <div class="info">
+
+        <strong>
+            Action:
+        </strong>
+
+        {{ audit_log.action }}
+
+    </div>
+
+
+    <div class="info">
+
+        <strong>
+            Performed By:
+        </strong>
+
+        {{ audit_log.performed_by|default:"System" }}
+
+    </div>
+
+
+    <div class="info">
+
+        <strong>
+            Action Time:
+        </strong>
+
+        {{ audit_log.action_time }}
+
+    </div>
+
+
+    <div class="info">
+
+        <strong>
+            Details:
+        </strong>
+
+        <div class="details">
+
+            {% if audit_log.details %}
+                {{ audit_log.details }}
+            {% else %}
+                No additional details.
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <div class="actions">
+
+        <a
+            href="{% url 'audit_log_list' %}"
+            class="back"
+        >
+            Back to Audit Logs
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

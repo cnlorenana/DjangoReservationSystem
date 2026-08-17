@@ -1,0 +1,183 @@
+{% extends 'reservation_app/base.html' %}
+
+{% block title %}
+    Reservations
+{% endblock %}
+
+{% block extra_css %}
+
+<style>
+
+    h1 {
+        margin-bottom: 20px;
+    }
+
+    .add-button {
+        display: inline-block;
+        padding: 10px 16px;
+        margin-bottom: 20px;
+        background-color: #198754;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: white;
+    }
+
+    th,
+    td {
+        border: 1px solid #ddd;
+        padding: 12px;
+        text-align: left;
+    }
+
+    th {
+        background-color: #333;
+        color: white;
+    }
+
+    tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+
+    .status {
+        font-weight: bold;
+    }
+
+    .empty {
+        padding: 20px;
+        background-color: white;
+        text-align: center;
+        color: #777;
+    }
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<h1>
+    Reservations
+</h1>
+
+
+<a
+    href="{% url 'reservation_create' %}"
+    class="add-button"
+>
+    + Add Reservation
+</a>
+
+
+{% if reservations %}
+
+<table>
+
+    <thead>
+
+        <tr>
+
+            <th>ID</th>
+            <th>Customer</th>
+            <th>Table</th>
+            <th>Date</th>
+            <th>Start Time</th>
+            <th>End Time</th>
+            <th>Guests</th>
+            <th>Status</th>
+            <th>Actions</th>
+
+        </tr>
+
+    </thead>
+
+
+    <tbody>
+
+        {% for reservation in reservations %}
+
+        <tr>
+
+            <td>
+                {{ reservation.id }}
+            </td>
+
+            <td>
+                {{ reservation.customer }}
+            </td>
+
+            <td>
+                Table {{ reservation.table.table_number }}
+            </td>
+
+            <td>
+                {{ reservation.reservation_date }}
+            </td>
+
+            <td>
+                {{ reservation.start_time }}
+            </td>
+
+            <td>
+                {{ reservation.end_time }}
+            </td>
+
+            <td>
+                {{ reservation.guests }}
+            </td>
+
+            <td>
+                <span class="status">
+                    {{ reservation.status.name }}
+                </span>
+            </td>
+
+            <td>
+
+                <a
+                    href="{% url 'reservation_detail' reservation.pk %}"
+                >
+                    View
+                </a>
+
+                |
+
+                <a
+                    href="{% url 'reservation_update' reservation.pk %}"
+                >
+                    Edit
+                </a>
+
+                |
+
+                <a
+                    href="{% url 'reservation_delete' reservation.pk %}"
+                >
+                    Delete
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% else %}
+
+<div class="empty">
+    No reservations found.
+</div>
+
+{% endif %}
+
+{% endblock %}

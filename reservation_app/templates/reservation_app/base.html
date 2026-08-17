@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {% block title %}
+            Table Reservation System
+        {% endblock %}
+    </title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+
+        /* =========================
+           NAVIGATION BAR
+        ========================= */
+
+        .navbar {
+            background-color: #333;
+            width: 100%;
+        }
+
+
+        .nav-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 15px 20px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+
+        .brand {
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: background-color 0.2s ease;
+        }
+
+
+        .nav-links a:hover {
+            background-color: #555;
+        }
+
+
+        /* =========================
+           MAIN CONTENT
+        ========================= */
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+
+        /* =========================
+            FOOTER
+        ========================= */
+
+        .footer {
+            margin-top: 50px;
+            background-color: #333;
+            color: white;
+            width: 100%;
+        }
+
+
+        .footer-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+
+        .footer-container span {
+            color: #ccc;
+            font-size: 14px;
+        }
+
+
+        @media (max-width: 600px) {
+
+            .footer-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+        }
+        
+        /* =========================
+           RESPONSIVE NAVIGATION
+        ========================= */
+
+        @media (max-width: 900px) {
+
+            .nav-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-links {
+                width: 100%;
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .nav-container {
+                padding: 15px;
+            }
+
+            .nav-links {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                width: 100%;
+            }
+
+            .nav-links a {
+                text-align: center;
+            }
+
+            .container {
+                margin-top: 20px;
+                padding: 0 15px;
+            }
+
+        }
+
+    </style>
+
+
+    {% block extra_css %}
+    {% endblock %}
+
+</head>
+
+
+<body>
+
+
+<nav class="navbar">
+
+    <div class="nav-container">
+
+
+        <div class="brand">
+
+            Table Reservation System
+
+        </div>
+
+
+        <div class="nav-links">
+
+
+            <a href="{% url 'dashboard' %}">
+                Dashboard
+            </a>
+
+
+            <a href="{% url 'customer_list' %}">
+                Customers
+            </a>
+
+
+            <a href="{% url 'table_category_list' %}">
+                Categories
+            </a>
+
+
+            <a href="{% url 'table_list' %}">
+                Tables
+            </a>
+
+
+            <a href="{% url 'reservation_list' %}">
+                Reservations
+            </a>
+
+
+            <a href="{% url 'payment_list' %}">
+                Payments
+            </a>
+
+
+            <a href="{% url 'audit_log_list' %}">
+                Audit Logs
+            </a>
+
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<main class="container">
+
+    {% block content %}
+    {% endblock %}
+
+</main>
+
+
+{% block footer %}
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <strong>
+            Table Reservation System
+        </strong>
+
+        <span>
+            Management Dashboard
+        </span>
+
+        <span>
+            © 2026
+        </span>
+
+    </div>
+
+</footer>
+{% endblock %}
+
+
+</body>
+
+</html>

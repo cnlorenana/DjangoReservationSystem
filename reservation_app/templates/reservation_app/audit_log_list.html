@@ -1,0 +1,131 @@
+{% extends 'reservation_app/base.html' %}
+
+{% block title %}
+    Audit Logs
+{% endblock %}
+
+{% block extra_css %}
+
+<style>
+
+    h1 {
+        margin-bottom: 20px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: white;
+    }
+
+    th,
+    td {
+        border: 1px solid #ddd;
+        padding: 12px;
+        text-align: left;
+    }
+
+    th {
+        background-color: #333;
+        color: white;
+    }
+
+    tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+
+    .empty {
+        padding: 20px;
+        background-color: white;
+        text-align: center;
+        color: #777;
+    }
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<h1>
+    Audit Logs
+</h1>
+
+
+{% if audit_logs %}
+
+<table>
+
+    <thead>
+
+        <tr>
+            <th>ID</th>
+            <th>Reservation</th>
+            <th>Action</th>
+            <th>Performed By</th>
+            <th>Action Time</th>
+            <th>Details</th>
+            <th>Actions</th>
+        </tr>
+
+    </thead>
+
+
+    <tbody>
+
+        {% for log in audit_logs %}
+
+        <tr>
+
+            <td>
+                {{ log.id }}
+            </td>
+
+            <td>
+                #{{ log.reservation.id }}
+            </td>
+
+            <td>
+                {{ log.action }}
+            </td>
+
+            <td>
+                {{ log.performed_by|default:"System" }}
+            </td>
+
+            <td>
+                {{ log.action_time }}
+            </td>
+
+            <td>
+                {{ log.details|default:"—" }}
+            </td>
+
+            <td>
+
+                <a
+                    href="{% url 'audit_log_detail' log.pk %}"
+                >
+                    View
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% else %}
+
+<div class="empty">
+    No audit logs found.
+</div>
+
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reservation Status Details</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 40px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        .info {
+            margin-bottom: 15px;
+        }
+
+        .active {
+            color: #198754;
+            font-weight: bold;
+        }
+
+        .inactive {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        a,
+        button {
+            padding: 10px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .edit {
+            background-color: #0d6efd;
+            color: white;
+        }
+
+        .delete {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .back {
+            background-color: #6c757d;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Reservation Status Details</h1>
+
+    <div class="info">
+        <strong>ID:</strong>
+        {{ status.id }}
+    </div>
+
+    <div class="info">
+        <strong>Name:</strong>
+        {{ status.name }}
+    </div>
+
+    <div class="info">
+        <strong>Description:</strong>
+        {{ status.description }}
+    </div>
+
+    <div class="info">
+        <strong>Status:</strong>
+
+        {% if status.is_active %}
+            <span class="active">Active</span>
+        {% else %}
+            <span class="inactive">Inactive</span>
+        {% endif %}
+
+    </div>
+
+    <div class="info">
+        <strong>Created:</strong>
+        {{ status.created_at }}
+    </div>
+
+    <div class="info">
+        <strong>Last Updated:</strong>
+        {{ status.updated_at }}
+    </div>
+
+    <hr>
+
+    <a
+        href="{% url 'reservation_status_update' status.pk %}"
+        class="edit"
+    >
+        Update
+    </a>
+
+    <a
+        href="{% url 'reservation_status_delete' status.pk %}"
+        class="delete"
+    >
+        Delete
+    </a>
+
+    <a
+        href="{% url 'reservation_status_list' %}"
+        class="back"
+    >
+        Back
+    </a>
+
+</div>
+
+</body>
+
+</html>
